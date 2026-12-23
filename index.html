@@ -2,85 +2,36 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090d18">
-  <meta name="description" content="Poné a prueba tus reflejos. Cinco rondas, un récord y un desafío para compartir.">
-  <title>Reflex Challenge — ¿Qué tan rápidos son tus reflejos?</title>
-  <link rel="stylesheet" href="./styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15374b">
+  <meta name="description" content="Encontrá al niño de remera azul en una playa llena de gente.">
+  <title>Nivel 01: Playa llena — Reflex Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
 </head>
 <body>
-  <main class="shell">
-    <header class="topbar">
-      <a class="brand" href="./" aria-label="Reflex Challenge inicio"><span class="brand-mark">R</span><span>REFLEX<span class="brand-light">LAB</span></span></a>
-      <div class="top-pill"><span class="live-dot"></span> TEST DE REFLEJOS</div>
+  <main class="game">
+    <header class="hud">
+      <a class="brand" href="./" aria-label="Reflex Lab inicio"><span class="brand-mark">R</span><span>REFLEX<span class="brand-light">LAB</span></span></a>
+      <div class="level-label"><span class="live-dot"></span> NIVEL 01 <span class="hud-divider">/</span> PLAYA LLENA</div>
+      <div class="hud-time" id="hudTime">00.0<span>s</span></div>
     </header>
 
-    <section class="hero">
-      <div class="eyebrow"><span class="eyebrow-line"></span> EL DESAFÍO COMIENZA AHORA</div>
-      <h1>¿QUÉ TAN RÁPIDOS<br>SON TUS <span>REFLEJOS?</span></h1>
-      <p class="lead">Cinco oportunidades. Un solo objetivo: reaccionar lo más rápido posible.</p>
-
-      <div class="game-card" id="gameCard">
-        <div class="game-meta">
-          <span id="roundLabel">PREPARATE</span>
-          <span class="round-counter" id="roundCounter">05 RONDAS</span>
-        </div>
-        <button class="arena ready" id="arena" type="button" aria-label="Iniciar prueba de reflejos">
-          <span class="arena-glow"></span>
-          <span class="arena-content">
-            <span class="signal" id="signal"></span>
-            <span class="arena-title" id="arenaTitle">¿LISTO?</span>
-            <span class="arena-subtitle" id="arenaSubtitle">Tocá para comenzar</span>
-          </span>
-          <span class="arena-hint" id="arenaHint">CLICK O ESPACIO</span>
-        </button>
-        <div class="game-footer">
-          <div class="stat"><span class="stat-label">PROMEDIO</span><strong id="average">— <small>ms</small></strong></div>
-          <div class="stat stat-center"><span class="stat-label">RONDA</span><strong id="roundStat">0<span class="muted">/5</span></strong></div>
-          <div class="stat stat-right"><span class="stat-label">MEJOR</span><strong id="best">— <small>ms</small></strong></div>
-        </div>
+    <section class="scene" id="scene" aria-label="Lámina de búsqueda: una playa llena de personas y actividades.">
+      <div class="image-stage" id="imageStage">
+        <img class="beach-image" id="beachImage" src="assets/beach-search.png" alt="Playa tropical muy concurrida, con bañistas, surfistas, sombrillas, juegos y puestos." draggable="false">
+        <button class="target-hotspot" id="targetHotspot" type="button" aria-label="Niño de remera azul"></button>
       </div>
-
-      <div class="result-panel hidden" id="resultPanel" aria-live="polite">
-        <div class="result-kicker">TU RESULTADO</div>
-        <div class="result-time" id="resultTime">—<small>ms</small></div>
-        <div class="result-rank" id="resultRank">BUEN TRABAJO</div>
-        <p class="result-copy" id="resultCopy">¿Podés hacerlo todavía más rápido?</p>
-        <div class="result-breakdown" id="resultBreakdown"></div>
-        <div class="result-actions">
-          <button class="primary-btn" id="againBtn">VOLVER A JUGAR <span>↻</span></button>
-          <button class="secondary-btn" id="shareBtn">COMPARTIR RESULTADO ↗</button>
-        </div>
-        <p class="share-feedback" id="shareFeedback" role="status"></p>
-      </div>
-
-      <div class="below-grid">
-        <div class="info-card">
-          <span class="info-icon">◷</span>
-          <div><strong>Solo 5 rondas</strong><p>Una prueba rápida para medir tu reacción.</p></div>
-        </div>
-        <div class="info-card">
-          <span class="info-icon">↗</span>
-          <div><strong>Desafiá a tus amigos</strong><p>Compartí tu marca y comparen resultados.</p></div>
-        </div>
-        <div class="info-card">
-          <span class="info-icon">⌁</span>
-          <div><strong>Tu récord queda guardado</strong><p>Superá tu mejor tiempo en este dispositivo.</p></div>
-        </div>
-      </div>
+      <div class="instruction" id="instruction"><span class="instruction-kicker">DESAFÍO 01 · PLAYA LLENA</span><h1>¿Dónde está<br>el niño?</h1><p>Hay una multitud en la playa. Cuando empiece el tiempo, encontrá al niño de remera azul y hacé clic sobre él.</p><button class="start-button" id="startButton" type="button">EMPEZAR BÚSQUEDA <span>↗</span></button></div>
+      <div class="wait-cover hidden" id="waitCover" aria-live="polite"><span class="wait-pip"></span><strong>PREPARATE</strong><span>La búsqueda empieza en un instante</span></div>
+      <div class="search-prompt hidden" id="searchPrompt"><span>¡YA!</span> Encontrá al niño de remera azul</div>
+      <div class="feedback hidden" id="feedback" aria-live="polite"></div>
+      <div class="intro-note" id="introNote"><span>UNA IMAGEN · MUCHAS HISTORIAS</span><span>OBSERVÁ TODA LA PLAYA</span></div>
     </section>
-
-    <section class="how">
-      <div class="section-tag">CÓMO JUGAR</div>
-      <div class="steps">
-        <div class="step"><span>01</span><div><strong>Esperá</strong><p>La señal se pondrá roja. Mantenete alerta.</p></div></div>
-        <div class="step"><span>02</span><div><strong>Reaccioná</strong><p>Cuando se ponga verde, hacé click lo más rápido posible.</p></div></div>
-        <div class="step"><span>03</span><div><strong>Superate</strong><p>Completá las cinco rondas y mirá tu promedio.</p></div></div>
-      </div>
-      <p class="note">Consejo: no anticipes la señal. Si tocás antes de tiempo, tendrás que repetir la ronda.</p>
-    </section>
-    <footer><span>REFLEXLAB</span><span>UN JUEGO DE REFLEJOS · HECHO PARA COMPETIR</span></footer>
+    <footer class="bottom-bar"><span>REFLEX LAB <span class="footer-dot">•</span> BÚSQUEDA VISUAL</span><span id="statusText">ENCONTRÁ AL NIÑO DE REMERA AZUL</span><span>ESC PARA REINICIAR</span></footer>
   </main>
-  <script src="./game.js"></script>
 </body>
 </html>
