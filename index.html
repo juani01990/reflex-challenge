@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Poné a prueba tus reflejos. Cinco rondas, un récord y un desafío para compartir.">
+  <title>Reflex Challenge — ¿Qué tan rápidos son tus reflejos?</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Reflex Challenge inicio"><span class="brand-mark">R</span><span>REFLEX<span class="brand-light">LAB</span></span></a>
+      <div class="top-pill"><span class="live-dot"></span> TEST DE REFLEJOS</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> EL DESAFÍO COMIENZA AHORA</div>
+      <h1>¿QUÉ TAN RÁPIDOS<br>SON TUS <span>REFLEJOS?</span></h1>
+      <p class="lead">Cinco oportunidades. Un solo objetivo: reaccionar lo más rápido posible.</p>
+
+      <div class="game-card" id="gameCard">
+        <div class="game-meta">
+          <span id="roundLabel">PREPARATE</span>
+          <span class="round-counter" id="roundCounter">05 RONDAS</span>
+        </div>
+        <button class="arena ready" id="arena" type="button" aria-label="Iniciar prueba de reflejos">
+          <span class="arena-glow"></span>
+          <span class="arena-content">
+            <span class="signal" id="signal"></span>
+            <span class="arena-title" id="arenaTitle">¿LISTO?</span>
+            <span class="arena-subtitle" id="arenaSubtitle">Tocá para comenzar</span>
+          </span>
+          <span class="arena-hint" id="arenaHint">CLICK O ESPACIO</span>
+        </button>
+        <div class="game-footer">
+          <div class="stat"><span class="stat-label">PROMEDIO</span><strong id="average">— <small>ms</small></strong></div>
+          <div class="stat stat-center"><span class="stat-label">RONDA</span><strong id="roundStat">0<span class="muted">/5</span></strong></div>
+          <div class="stat stat-right"><span class="stat-label">MEJOR</span><strong id="best">— <small>ms</small></strong></div>
+        </div>
+      </div>
+
+      <div class="result-panel hidden" id="resultPanel" aria-live="polite">
+        <div class="result-kicker">TU RESULTADO</div>
+        <div class="result-time" id="resultTime">—<small>ms</small></div>
+        <div class="result-rank" id="resultRank">BUEN TRABAJO</div>
+        <p class="result-copy" id="resultCopy">¿Podés hacerlo todavía más rápido?</p>
+        <div class="result-breakdown" id="resultBreakdown"></div>
+        <div class="result-actions">
+          <button class="primary-btn" id="againBtn">VOLVER A JUGAR <span>↻</span></button>
+          <button class="secondary-btn" id="shareBtn">COMPARTIR RESULTADO ↗</button>
+        </div>
+        <p class="share-feedback" id="shareFeedback" role="status"></p>
+      </div>
+
+      <div class="below-grid">
+        <div class="info-card">
+          <span class="info-icon">◷</span>
+          <div><strong>Solo 5 rondas</strong><p>Una prueba rápida para medir tu reacción.</p></div>
+        </div>
+        <div class="info-card">
+          <span class="info-icon">↗</span>
+          <div><strong>Desafiá a tus amigos</strong><p>Compartí tu marca y comparen resultados.</p></div>
+        </div>
+        <div class="info-card">
+          <span class="info-icon">⌁</span>
+          <div><strong>Tu récord queda guardado</strong><p>Superá tu mejor tiempo en este dispositivo.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <div class="section-tag">CÓMO JUGAR</div>
+      <div class="steps">
+        <div class="step"><span>01</span><div><strong>Esperá</strong><p>La señal se pondrá roja. Mantenete alerta.</p></div></div>
+        <div class="step"><span>02</span><div><strong>Reaccioná</strong><p>Cuando se ponga verde, hacé click lo más rápido posible.</p></div></div>
+        <div class="step"><span>03</span><div><strong>Superate</strong><p>Completá las cinco rondas y mirá tu promedio.</p></div></div>
+      </div>
+      <p class="note">Consejo: no anticipes la señal. Si tocás antes de tiempo, tendrás que repetir la ronda.</p>
+    </section>
+    <footer><span>REFLEXLAB</span><span>UN JUEGO DE REFLEJOS · HECHO PARA COMPETIR</span></footer>
+  </main>
+  <script src="./game.js"></script>
+</body>
+</html>
